@@ -1,0 +1,48 @@
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+
+dotenv.config();
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.json({
+    projeto: "SobrouVendi",
+    status: "API funcionando",
+    desafio: "TODO - ALUNO: conectar MongoDB e implementar regras."
+  });
+});
+
+app.get("/api/produtos", async (req, res) => {
+  // TODO - ALUNO: trocar resposta temporária por consulta no MongoDB.
+  res.json([
+    { id: 1, nome: "Notebook Pro 15", categoria: "Informática", preco: 2499.90, estoque: 8 },
+    { id: 2, nome: "Mouse sem fio", categoria: "Informática", preco: 89.90, estoque: 25 }
+  ]);
+});
+
+app.post("/api/auth/login", async (req, res) => {
+  // TODO - ALUNO: buscar usuário, comparar senha com bcrypt e emitir JWT.
+  res.status(501).json({ erro: "Login ainda não implementado pelo aluno." });
+});
+
+app.post("/api/auth/register", async (req, res) => {
+  // TODO - ALUNO: validar dados, criptografar senha e salvar usuário.
+  res.status(501).json({ erro: "Cadastro ainda não implementado pelo aluno." });
+});
+
+app.post("/api/pedidos", async (req, res) => {
+  // TODO - ALUNO: criar pedido, validar estoque e atualizar produtos.
+  res.status(501).json({ erro: "Pedidos ainda não implementados." });
+});
+
+app.listen(PORT, () => {
+  console.log(`SobrouVendi API: http://localhost:${PORT}`);
+});
+
+// TODO - ALUNO: conectar MongoDB com mongoose.connect(process.env.MONGODB_URI).
