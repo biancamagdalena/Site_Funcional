@@ -2,10 +2,19 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
+import Product from "./models/Product.js";
 
 dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+mongoose.connect(process.env.MONGODB_URI)
+.then(() => {
+  console.log("MongoDB conectado");
+})
+.catch((erro) => {
+  console.error("Erro ao conectar ao MongoDB:", erro);
+});
 
 app.use(cors());
 app.use(express.json());
@@ -19,12 +28,18 @@ app.get("/", (req, res) => {
 });
 
 app.get("/api/produtos", async (req, res) => {
-  // TODO - ALUNO: trocar resposta temporária por consulta no MongoDB.
-  res.json([
-    { id: 1, nome: "Notebook Pro 15", categoria: "Informática", preco: 2499.90, estoque: 8 },
-    { id: 2, nome: "Mouse sem fio", categoria: "Informática", preco: 89.90, estoque: 25 }
-  ]);
+  try {
+    const produtos = await Product.find({ ativo : true });
+
+    res.json(produtos);
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({
+      erro: "Erro ao buscar produtos"
+    });
+  }
 });
+
 
 app.post("/api/auth/login", async (req, res) => {
   // TODO - ALUNO: buscar usuário, comparar senha com bcrypt e emitir JWT.
