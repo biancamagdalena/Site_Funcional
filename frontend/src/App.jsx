@@ -44,7 +44,7 @@ function ProductCard({ produto }) {
   );
 }
 
-function Home() {
+function Home({produtos}) {
   return (
     <>
       <section className="hero">
@@ -193,14 +193,31 @@ function Admin() {
     </section>
   );
 }
-
-function App() {
+function App(){
+  const [produtos, setProdutos] = useState([]);
+  useEffect(() => {
+    async function carregarProdutos() {
+      try {
+        const response = await fetch(
+          "http://localhost:3000/api/produtos"
+        );
+        const dados = await response.json();
+        setProdutos(dados);
+      } catch (erro) {
+        console.error(
+          "Erro ao carregar produtos:",
+           erro
+          );
+      }
+}
+   carregarProdutos();
+  }, []);
   return (
     <>
       <Header />
       <main>
         <Routes>
-          <Route path="/" element={<Home/>}/>
+          <Route path="/" element={<Home produtos={produtos}/>}/>
           <Route path="/produtos" element={<Produtos/>}/>
           <Route path="/produto/:id" element={<Produto/>}/>
           <Route path="/login" element={<Login/>}/>
