@@ -40,6 +40,18 @@ app.get("/api/produtos", async (req, res) => {
   }
 });
 
+app.get("/api/produtos", async (req, res) => {
+  try {
+    const produtos = await Product.create(req.body);
+    res.status(201).json(produto);
+  } catch (erro) {
+    console.error(erro);
+    res.status(400).json({
+      erro: "Erro ao cadastrar produto"
+    });
+  }
+});
+
 
 app.post("/api/auth/login", async (req, res) => {
   // TODO - ALUNO: buscar usuário, comparar senha com bcrypt e emitir JWT.

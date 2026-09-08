@@ -156,12 +156,49 @@ function Carrinho() {
 }
 
 function Admin() {
+
+const [nome, setNome] = useState("");
+const [descricao, setDescricao] = useState("");
+const [categoria, setCategoria] = useState("");
+const [preco, setPreco] = useState("");
+const [estoque, setEstoque] = useState("");
+const [mostrarFormulario, setMostrarFormulario] = useState(false);
+
+async function cadastrarProduto() {
+  const novoProduto = {
+    nome,
+    descricao,
+    categoria,
+    preco: Number(preco),
+    estoque: Number(estoque),
+    ativo: true
+  };
+  const response = await fetch(
+    "http://localhost:3000/api/produtos",
+    {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(novoProduto)
+    }
+  );
+}
+
   return (
     <section className="section">
       <div className="admin-head">
         <div><span className="eyebrow">ADMINISTRAÇÃO</span><h1>Painel administrativo</h1></div>
-        <button className="btn primary" onClick={() => alert("TODO - ALUNO: abrir formulário de produto")}>+ Novo produto</button>
-      </div>
+    
+
+      <button
+      className="btn primary"
+      onClick={() => setMostrarFormulario(!mostrarFormulario)}
+      >
+        {mostrarFormulario
+        ? "Fechar formulário"
+        : "+ Novo produto"}
+      </button>
+        
+        </div>
 
       <div className="stats">
         <div><small>Produtos</small><strong>1.250</strong><span>↑ 12% este mês</span></div>
