@@ -1,7 +1,7 @@
 /*ETAPA 1
  macrescentar useParams aqui.
 */
-import { Link, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 
 
@@ -254,17 +254,10 @@ function Admin({produtos}) {
                 O botão Excluir continua como está.
                 ===================================================== */}
             <span>
-              <button
-                className="mini"
-                onClick={() =>
-                  alert("Criar o Link de edição")
-                }
-              >
-                Editar
-              </button>
+                <Link className="mini"to={`/admin/produtos/editar/${p._id}`}>Editar</Link>
+          
 
-              <button
-                className="mini danger"
+              <button className="mini danger"
                 onClick={() => alert("TODO - ALUNO: excluir produto")}
               >
                 Excluir
@@ -444,6 +437,13 @@ navigate("/admin");
    ========================================================= */
 
 function EditarProduto({ setProdutos }) {
+  const { id } = useParams();
+  const [nome, setNome] = useState("");
+  const [descricao, setDescricao] = useState("");
+  const [categoria, setCategoria] = useState("");
+  const [preco, setPreco] = useState("");
+  const [estoque, setEstoque] = useState("");
+  const navigate = useNavigate();
 
   /* =======================================================
      ETAPA 4 — PEGAR O ID DA URL
@@ -453,6 +453,7 @@ function EditarProduto({ setProdutos }) {
      Objetivo:
      recuperar o :id da rota usando useParams().
      ======================================================= */
+
 
 
   /* =======================================================
@@ -682,7 +683,7 @@ function App() { {/*acrescentar Esta Lógica*/}
             path="/admin/produtos/novo"
             element={<NovoProduto setProdutos={setProdutos} />}
           />
-
+          <Route path="/admin/produtos/editar/:id" element={<EditarProduto setProdutos={setProdutos} />} />
           {/* =====================================================
               ETAPA 3
               Criar aqui a rota:
