@@ -28,6 +28,7 @@ app.get("/", (req, res) => {
   });
 });
 
+//acrescentar alguma coisa referente a prova
 app.get("/api/produtos", async (req, res) => {
   try {
     const produtos = await Product.find({ ativo: true });
@@ -51,7 +52,7 @@ app.post("/api/produtos", async (req, res) => {
       erro: "Erro ao cadastrar produto."
     });
   }
-}); /*Até Aqui */
+}); /*Até Aqui */ //aqui mesmo
 
 /*Acrescentar ao Codigo esta Lógica para cadastrar Editar produtos no site*/
 
