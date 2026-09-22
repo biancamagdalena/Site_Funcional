@@ -706,4 +706,73 @@ function App() { {/*acrescentar Esta Lógica*/}
   );
 }
 
+/*etapa 6
+
+useEffect(() => {
+  async function carregarProduto() {
+    try {
+      const resposta = await fetch(
+        `http://localhost:3000/api/produtos/${id}`
+      );
+
+      const produto = await resposta.json();
+
+      setNome(produto.nome);
+      setDescricao(produto.descricao);
+      setCategoria(produto.categoria);
+      setPreco(produto.preco);
+      setEstoque(produto.estoque);
+    } catch (erro) {
+      console.error("Erro ao carregar produto:", erro);
+    }
+  }
+
+  carregarProduto();
+}, [id]);*/
+
+/* etapa 9
+async function salvarAlteracoes() {
+  try {
+    const produtoAtualizado = {
+      nome,
+      descricao,
+      categoria,
+      preco: Number(preco),
+      estoque: Number(estoque)
+    };
+
+    const resposta = await fetch(
+      `http://localhost:3000/api/produtos/${id}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(produtoAtualizado)
+      }
+    );
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+      alert("Erro ao editar produto.");
+      return;
+    }
+
+    setProdutos((produtosAtuais) =>
+      produtosAtuais.map((produto) =>
+        produto._id === id ? dados : produto
+      )
+    );
+
+    alert("Produto atualizado com sucesso!");
+
+    navigate("/admin");
+
+  } catch (erro) {
+    console.error("Erro ao editar produto:", erro);
+  }
+} */
+
+
 export default App;
